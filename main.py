@@ -46,7 +46,7 @@ from PyQt5.QtCore import (
     pyqtProperty, pyqtSignal,
 )
 from PyQt5.QtGui import (
-    QBrush, QColor, QFont, QLinearGradient, QPainter, QPen,
+    QBrush, QColor, QFont, QIcon, QLinearGradient, QPainter, QPen, QPixmap,
 )
 from PyQt5.QtWidgets import (
     QAbstractButton, QApplication, QButtonGroup, QComboBox, QDialog, QFrame,
@@ -59,6 +59,11 @@ APP_NAME = "WinTune Studio"
 APP_VERSION = "3.0"
 IS_WIN = os.name == "nt"
 CREATE_NO_WINDOW = 0x08000000
+
+
+def resource_path(name: str) -> Path:
+    bundle_dir = getattr(sys, "_MEIPASS", Path(__file__).resolve().parent)
+    return Path(bundle_dir) / name
 
 
 def _backup_root() -> Path:
@@ -2288,11 +2293,12 @@ class MainWindow(QMainWindow):
         v.setSpacing(2)
         head = QHBoxLayout()
         head.setContentsMargins(20, 0, 16, 18)
-        logo = QLabel("W")
+        logo = QLabel()
         logo.setFixedSize(38, 38)
         logo.setAlignment(Qt.AlignCenter)
-        logo.setStyleSheet("QLabel{color:white;font-size:17pt;font-weight:800;border-radius:11px;"
-                           "background:qlineargradient(x1:0,y1:0,x2:1,y2:1,stop:0 #8b5cf6,stop:1 #c026d3);}")
+        logo.setPixmap(QPixmap(str(resource_path("logo.png"))).scaled(
+            38, 38, Qt.KeepAspectRatio, Qt.SmoothTransformation
+        ))
         names = QVBoxLayout()
         names.setSpacing(0)
         n1 = QLabel(APP_NAME)
@@ -3274,6 +3280,7 @@ def main():
             QApplication.setAttribute(Qt.AA_UseHighDpiPixmaps, True)
         app = QApplication(sys.argv)
         app.setApplicationName(APP_NAME)
+        app.setWindowIcon(QIcon(str(resource_path("logo.png"))))
         app.setStyle("Fusion")
         app.setFont(QFont("Segoe UI", 10))
         win = MainWindow()

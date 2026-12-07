@@ -64,16 +64,11 @@ Install PyInstaller and build a GUI-only, administrator-aware executable:
 
 ```powershell
 python -m pip install pyinstaller
-pyinstaller --noconsole --uac-admin --onefile main.py
+pyinstaller --noconsole --uac-admin --onefile --icon=logo.ico --add-data "logo.png;." --name WinTune main.py
 ```
 
-For a custom executable name:
-
-```powershell
-pyinstaller --noconsole --uac-admin --onefile --name WinTune main.py
-```
-
-The output is placed in the `dist` directory.
+The supplied `logo.png` is bundled for the application interface and window icon, while
+`logo.ico` sets the executable icon. The output is placed at `dist\WinTune.exe`.
 
 ## Usage
 
@@ -110,6 +105,8 @@ The repository is intentionally delivered as a small single-file application:
 
 ```text
 main.py    Application, PyQt5 interface, system scanners, tweak actions, and snapshot logic
+logo.png  Application logo used in the interface and window icon
+logo.ico  Windows executable icon
 LICENSE    Apache License 2.0
 README.md  Project documentation
 ```
